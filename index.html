@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine 💖</title>
+<style>
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #ffd6e8, #fff0f6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+.card {
+  background: white;
+  padding: 25px 20px;
+  border-radius: 25px;
+  text-align: center;
+  width: 90%;
+  max-width: 350px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+}
+.typing {
+  font-size: 20px;
+  color: #ff4d88;
+  min-height: 60px;
+}
+.buttons {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+button {
+  padding: 12px 25px;
+  border: none;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
+}
+#yesBtn { background: #ff4d88; color: white; }
+#noBtn { background: #f2f2f2; color: #333; position: relative; }
+
+/* Floating hearts */
+.heart {
+  position: absolute;
+  bottom: -20px;
+  font-size: 18px;
+  animation: float 6s linear infinite;
+  opacity: 0.7;
+}
+@keyframes float {0%{transform:translateY(0)}100%{transform:translateY(-100vh)}}
+</style>
+</head>
+<body>
+
+<audio autoplay loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+  <div class="typing" id="typingText"></div>
+  <div class="buttons">
+    <button id="yesBtn">Yes 💖</button>
+    <button id="noBtn">No 🙃</button>
+  </div>
+</div>
+
+<script>
+// Typing animation
+const text="Will you be my Valentine? 💘";
+let i=0;
+const typingDiv=document.getElementById("typingText");
+function typeText(){if(i<text.length){typingDiv.innerHTML+=text.charAt(i);i++;setTimeout(typeText,80);}}
+typeText();
+
+// No button moves
+const noBtn=document.getElementById("noBtn");
+noBtn.addEventListener("mouseover",()=>{const x=Math.random()*150-75;const y=Math.random()*80-40;noBtn.style.transform=`translate(${x}px,${y}px)`;});
+
+// Yes button
+document.getElementById("yesBtn").addEventListener("click",()=>{window.location.href="surprise.html";});
+
+// Floating hearts
+setInterval(()=>{const heart=document.createElement("div");heart.classList.add("heart");heart.innerHTML="💖";heart.style.left=Math.random()*100+"vw";heart.style.animationDuration=(Math.random()*3+4)+"s";document.body.appendChild(heart);setTimeout(()=>heart.remove(),6000);},350);
+</script>
+</body>
+</html>
